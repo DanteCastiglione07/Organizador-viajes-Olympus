@@ -1,11 +1,19 @@
 // Repositorios "de mentira" que guardan todo en memoria, con la misma forma que los de MySQL.
 // Sirven para que npm test corra sin XAMPP. Los repositorios reales se prueban aparte con npm run test:db.
+// La demo sin servidor (carpeta demo/) también los usa: arranca con lo que guardó el navegador
+// (estadoGuardado) y después de cada cambio guarda lo que devuelve exportarEstado().
 const AppError = require('../../src/utils/AppError');
 
-function crearRepositoriosEnMemoria() {
-  const tablas = { usuarios: [], solicitudes: [], propuestas: [], dias: [] };
+function crearRepositoriosEnMemoria(estadoGuardado = null) {
+  let tablas = { usuarios: [], solicitudes: [], propuestas: [], dias: [] };
   const siguienteId = { usuarios: 1, solicitudes: 1, propuestas: 1 };
   let reloj = 0; // simula fecha_creacion creciente, para ordenar igual que la base
+  if (estadoGuardado) {
+    tablas = structuredClone(estadoGuardado.tablas);
+    Object.assign(siguienteId, estadoGuardado.siguienteId);
+    reloj = estadoGuardado.reloj;
+  }
+  const exportarEstado = () => structuredClone({ tablas, siguienteId, reloj });
 
   const copia = (objeto) => structuredClone(objeto);
   const contiene = (texto, buscado) => texto.toLowerCase().includes(buscado.toLowerCase());
@@ -152,7 +160,7 @@ function crearRepositoriosEnMemoria() {
     }
   };
 
-  return { usuariosRepo, solicitudesRepo, propuestasRepo, tablas };
+  return { usuariosRepo, solicitudesRepo, propuestasRepo, tablas, exportarEstado };
 }
 
 module.exports = { crearRepositoriosEnMemoria };

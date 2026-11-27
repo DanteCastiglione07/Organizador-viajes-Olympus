@@ -19,6 +19,7 @@ npm run dev       # levanta el servidor y se reinicia solo al guardar cambios
 npm start         # levanta el servidor en http://localhost:3000
 npm test          # tests unitarios y de integración (no necesitan la base)
 npm run test:db   # tests contra MySQL (necesitan XAMPP encendido)
+npm run demo      # arma demo/ (index.html, app.js y styles.css) a partir de public/
 ```
 
 ## Estructura
@@ -34,6 +35,7 @@ src/utils/         AppError, reloj (hora de Argentina), validaciones, paginació
 public/            frontend (HTML, CSS y JavaScript)
 database/          schema.sql e init.js
 tests/             unitarios, integración, db y dobles de prueba
+demo/             versión sin servidor: demo/fuente/ es el código; index.html, app.js y styles.css se generan
 ```
 
 ## Estilo de código
@@ -88,6 +90,7 @@ tests/             unitarios, integración, db y dobles de prueba
 - Antes de escribir código, explicame qué vas a hacer y qué archivos vas a usar.
 - Trabajá de a una funcionalidad por vez.
 - Cuando termines, `npm test` tiene que pasar entero.
+- Si tocaste algo de `public/`, corré `npm run demo` para que la demo quede igual. No edites a mano `demo/index.html`, `demo/app.js` ni `demo/styles.css`.
 - Decime qué cambiaste y cómo lo puedo probar yo.
 
 ## Subagentes

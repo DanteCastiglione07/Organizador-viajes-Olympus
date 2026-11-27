@@ -163,6 +163,7 @@ Todos los errores tienen la misma forma:
 - Todos los asesores ven todas las solicitudes: hoy la app es para una sola agencia.
 - `fecha_envio` se guarda con la hora de Argentina.
 - Si un cliente pide la solicitud de otro, la respuesta es 403 y no 404, para que el mensaje explique qué pasó. El revisor marcó que así se puede saber qué números existen (gravedad Baja); lo dejé así a propósito.
+- Hay una demo que se abre con doble clic (`demo/index.html`). No tiene reglas propias: usa los mismos servicios del backend, con los repositorios en memoria de los tests guardados en el navegador, y la IA simulada. Así no hay dos versiones de las reglas que se puedan desincronizar.
 
 ## Pendientes
 

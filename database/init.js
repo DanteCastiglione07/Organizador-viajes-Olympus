@@ -62,4 +62,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { crearBase };
+module.exports = { crearBase, USUARIOS_DE_EJEMPLO, SOLICITUDES_DE_EJEMPLO };

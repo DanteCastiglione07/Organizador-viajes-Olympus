@@ -17,7 +17,15 @@ La especificación completa (reglas, modelo de datos y contrato de la API) está
 - **IA:** API de Claude para el borrador del itinerario (opcional).
 - **Tests:** el test runner que trae Node (`node --test`).
 
-## Cómo correrlo
+## Probarlo rápido: demo con doble clic
+
+Si solo querés ver la página, abrí **`demo/index.html`** con doble clic. No hace falta instalar nada.
+
+Usa los mismos servicios del backend (validaciones, reglas, estados y permisos), pero corriendo dentro del navegador: los datos se guardan en el navegador en vez de en MySQL y la IA está simulada. Arriba de todo hay un botón para reiniciar los datos de ejemplo. Los usuarios de prueba son los mismos de la tabla de abajo.
+
+La demo se arma con `npm run demo`, que junta el JavaScript de `public/js` en un solo archivo y cambia `api.js` por `demo/fuente/api-local.js`. Si cambiás algo en `public/`, volvé a correrlo.
+
+## Cómo correrlo (versión completa)
 
 1. Tener Node.js 18 o más nuevo y XAMPP con MySQL encendido.
 2. Copiar `.env.example` como `.env` y completar `JWT_SECRET` con un texto largo. Con XAMPP, el usuario es `root` y la contraseña va vacía.
@@ -40,7 +48,7 @@ Para que funcione el botón "Generar borrador con IA", poné tu clave en `ANTHRO
 ## Tests
 
 ```
-npm test          # 53 tests unitarios y de integración HTTP, no necesitan la base
+npm test          # 58 tests unitarios y de integración HTTP, no necesitan la base
 npm run test:db   # 9 tests contra MySQL; usan una base aparte (organizador_viajes_test)
 ```
 
@@ -73,6 +81,7 @@ public/          frontend
 database/        schema.sql e init.js
 tests/           unitarios, integración, db y dobles de prueba
 docs/            spec.md y capturas
+demo/            versión que se abre con doble clic (se arma con npm run demo)
 .cursor/agents/  subagentes: revisor, explicador y documentador
 AGENTS.md        reglas para trabajar con agentes de IA en este proyecto
 ```
