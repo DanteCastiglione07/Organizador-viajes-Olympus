@@ -19,7 +19,7 @@ La especificación completa (reglas, modelo de datos y contrato de la API) está
 
 ## Probarlo rápido: demo con doble clic
 
-Si solo querés ver la página, abrí **`demo/index.html`** con doble clic. No hace falta instalar nada.
+Si solo querés ver la página, descargá el repositorio (botón verde **Code** > **Download ZIP**), descomprimilo y abrí **`demo/index.html`** con doble clic. No hace falta instalar nada. La carpeta `demo` tiene que quedar adentro del proyecto, porque el video y el logo los toma de `public/media`.
 
 Usa los mismos servicios del backend (validaciones, reglas, estados y permisos), pero corriendo dentro del navegador: los datos se guardan en el navegador en vez de en MySQL y la IA está simulada. Arriba de todo hay un botón para reiniciar los datos de ejemplo. Los usuarios de prueba son los mismos de la tabla de abajo.
 
@@ -27,11 +27,18 @@ La demo se arma con `npm run demo`, que junta el JavaScript de `public/js` en un
 
 ## Cómo correrlo (versión completa)
 
-1. Tener Node.js 18 o más nuevo y XAMPP con MySQL encendido.
-2. Copiar `.env.example` como `.env` y completar `JWT_SECRET` con un texto largo. Con XAMPP, el usuario es `root` y la contraseña va vacía.
-3. `npm install`
-4. `npm run db:init` para crear la base con datos de ejemplo.
-5. `npm start` y abrir http://localhost:3000
+Hace falta tener instalados Node.js 18 o más nuevo y XAMPP.
+
+1. Abrir el XAMPP Control Panel y apretar **Start** en MySQL. Apache no hace falta.
+2. Abrir la carpeta del proyecto, hacer clic en la barra de dirección del Explorador, escribir `cmd` y apretar Enter. Se abre la consola ya parada en esa carpeta.
+3. Crear el archivo de configuración con `copy .env.example .env` y abrirlo con `notepad .env`. Ahí hay que completar `JWT_SECRET` con un texto largo. El resto ya viene listo para XAMPP (usuario `root`, contraseña vacía y `DB_HOST=127.0.0.1`).
+4. `npm install` para instalar las librerías.
+5. `npm run db:init`, que crea la base con los datos de ejemplo.
+6. `npm start` y abrir http://localhost:3000 en el navegador. La consola tiene que quedar abierta mientras se usa la página; para apagarla, Ctrl+C.
+
+Las veces siguientes alcanza con prender MySQL en XAMPP, abrir la consola en la carpeta y correr `npm start`.
+
+En esta versión no se puede abrir `public/index.html` con doble clic: el navegador bloquea los módulos de JavaScript cuando se abre un archivo suelto, y además todo lo que muestra la página viene de la API. Para eso está la demo.
 
 Usuarios de prueba:
 
