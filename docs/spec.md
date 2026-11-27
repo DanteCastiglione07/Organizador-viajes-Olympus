@@ -31,7 +31,7 @@ Hacer una aplicación web que acelere el armado de propuestas de viaje entre cli
 - El cliente solo puede ver sus propias solicitudes y propuestas.
 - El total lo calcula el servidor, no el navegador. La fecha de cada día del itinerario también.
 - Las contraseñas se guardan encriptadas con bcrypt, y las claves van en el `.env`, nunca en el código.
-- La interfaz está en español, se ve bien en el celular y usa diseño Liquid Glass.
+- La interfaz está en español, se ve bien en el celular y usa diseño Liquid Glass. El video de fondo es decorativo: va sin sonido y, si la persona activó "reducir movimiento" en su sistema, queda quieto.
 
 ## Reglas de negocio
 

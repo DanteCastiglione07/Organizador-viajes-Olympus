@@ -151,7 +151,7 @@ export function mostrarCliente(app, usuario) {
 
   app.replaceChildren(
     el('div', { clase: 'encabezado' },
-      el('h1', { texto: `Hola, ${usuario.nombre.split(' ')[0]}` }),
+      el('h1', {}, 'Hola, ', el('em', { texto: usuario.nombre.split(' ')[0] })),
       el('p', { clase: 'bajada', texto: 'Contanos tu próximo viaje. Un asesor arma la propuesta y te la manda por acá.' })
     ),
     el('div', { clase: 'dos-columnas' },

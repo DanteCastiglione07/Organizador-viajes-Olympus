@@ -4,14 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Organizador Inteligente de Viajes</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;800&display=swap">
+  <!-- EB Garamond (la letra del logo) para los títulos y Montserrat, moderna y gruesa, para el resto -->
+  <link rel="preload" href="fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Video de fondo, ya empañado. Es solo decorativo: no tiene sonido ni controles. -->
+  <video class="fondo-video" autoplay muted loop playsinline preload="auto" poster="media/fondo-poster.jpg" aria-hidden="true">
+    <source src="media/fondo.mp4" type="video/mp4">
+  </video>
+  <div class="fondo-capa" aria-hidden="true"></div>
+
   <header class="barra">
-    <p class="marca">Organizador Inteligente de Viajes</p>
+    <div class="marca">
+      <img class="marca-logo" src="media/logo-olympus.png" alt="Olympus" width="96" height="50">
+      <span class="marca-texto">Organizador Inteligente de Viajes</span>
+    </div>
     <div id="usuario-actual" class="usuario-actual" hidden>
       <span id="nombre-usuario"></span>
       <button id="boton-salir" type="button" class="boton boton-secundario">Salir</button>

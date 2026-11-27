@@ -1,3 +1,26 @@
+/* Las fuentes van dentro del proyecto (licencia OFL, ver public/fonts) así la página se ve igual sin internet. */
+@font-face {
+  font-family: "EB Garamond";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/eb-garamond-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/eb-garamond-latin-wght-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/montserrat-latin-wght-normal.woff2") format("woff2");
+}
+
 /* Paleta: cielo al atardecer con las luces de la pista de fondo */
 :root {
   --cielo: #0f2747;
@@ -5,14 +28,18 @@
   --lavanda: #7a6e96;
   --luz-pista: #f3b562;
   --texto: #f4f7fb;
-  --texto-suave: #c3d1e0;
+  --texto-suave: #c9d6e4;
   --error: #ffb4a8;
   --exito: #9fe0b8;
-  --vidrio: rgba(255, 255, 255, 0.12);
-  --borde-vidrio: rgba(255, 255, 255, 0.28);
-  --brillo-vidrio: rgba(255, 255, 255, 0.4);
-  --campo: rgba(8, 22, 42, 0.38);
-  --tarjeta: rgba(10, 28, 52, 0.34);
+  --vidrio: rgba(14, 34, 62, 0.42);
+  --borde-vidrio: rgba(255, 255, 255, 0.26);
+  --brillo-vidrio: rgba(255, 255, 255, 0.35);
+  --campo: rgba(6, 18, 36, 0.45);
+  --tarjeta: rgba(8, 22, 44, 0.45);
+
+  /* Tipografía: Garamond (la del logo) para los títulos, Montserrat moderna y gruesa para el resto */
+  --letra-titulos: "EB Garamond", Garamond, "Times New Roman", serif;
+  --letra-texto: "Montserrat", "Segoe UI", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -20,34 +47,60 @@
 /* Lo que tiene el atributo hidden no se muestra, aunque su clase diga display: flex o grid. */
 [hidden] { display: none !important; }
 
-html { background: #c98d63; }
+/* El degradé queda de respaldo mientras carga el video (o si el navegador no lo puede mostrar). */
+html {
+  min-height: 100%;
+  background: linear-gradient(172deg, var(--cielo) 0%, var(--crepusculo) 48%, var(--lavanda) 78%, #c98d63 100%);
+}
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: "Urbanist", "Segoe UI", system-ui, sans-serif;
+  font-family: var(--letra-texto);
   color: var(--texto);
+}
+
+/* ---------- Video de fondo con un leve empañado ---------- */
+.fondo-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  filter: blur(2px) saturate(110%);
+  transform: scale(1.03); /* el blur deja los bordes claros; así no se ven */
+}
+.fondo-capa {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   background:
-    radial-gradient(circle at 12% 88%, rgba(243, 181, 98, 0.55) 0 3%, transparent 9%),
-    radial-gradient(circle at 34% 94%, rgba(243, 181, 98, 0.4) 0 2%, transparent 7%),
-    radial-gradient(circle at 63% 90%, rgba(255, 214, 150, 0.45) 0 2.5%, transparent 8%),
-    radial-gradient(circle at 88% 96%, rgba(243, 181, 98, 0.5) 0 3%, transparent 9%),
-    linear-gradient(172deg, var(--cielo) 0%, var(--crepusculo) 48%, var(--lavanda) 78%, #c98d63 100%);
+    linear-gradient(180deg, rgba(15, 39, 71, 0.78) 0%, rgba(15, 39, 71, 0.5) 35%, rgba(45, 83, 120, 0.45) 70%, rgba(122, 110, 150, 0.55) 100%);
 }
 
 /* ---------- Barra superior ---------- */
 .barra {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 20px 24px 0;
+  padding: 18px 24px 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
 }
-.marca { margin: 0; font-weight: 600; color: var(--luz-pista); }
-.usuario-actual { display: flex; align-items: center; gap: 12px; color: var(--texto-suave); }
+.marca { display: flex; align-items: center; gap: 14px; }
+.marca-logo { height: 50px; width: auto; display: block; }
+.marca-texto {
+  font-family: var(--letra-titulos);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+.usuario-actual { display: flex; align-items: center; gap: 12px; color: var(--texto-suave); font-weight: 500; }
 
 /* ---------- Estructura ---------- */
 .pagina {
@@ -65,12 +118,15 @@ body {
 }
 .encabezado h1 {
   margin: 0;
-  font-size: clamp(2.1rem, 5.5vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-family: var(--letra-titulos);
+  font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 24px rgba(5, 15, 30, 0.45);
 }
-.bajada { margin: 12px 0 0; max-width: 52ch; font-size: 1.1rem; line-height: 1.5; color: var(--texto-suave); }
+.encabezado h1 em { font-style: italic; color: var(--luz-pista); }
+.bajada { margin: 14px 0 0; max-width: 52ch; font-size: 1.05rem; line-height: 1.6; color: var(--texto-suave); }
 
 /* Liquid Glass: vidrio esmerilado con un brillo fino arriba */
 .vidrio {
@@ -78,23 +134,30 @@ body {
   border: 1px solid var(--borde-vidrio);
   border-radius: 28px;
   box-shadow: inset 0 1px 0 var(--brillo-vidrio), 0 24px 48px rgba(5, 15, 30, 0.35);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
   padding: 26px;
   min-width: 0;
 }
-h2 { margin: 0 0 18px; font-size: 1.45rem; font-weight: 600; }
-h3 { margin: 0 0 10px; font-size: 1.15rem; font-weight: 600; }
+h2 { margin: 0 0 18px; font-family: var(--letra-titulos); font-size: 1.85rem; font-weight: 600; line-height: 1.1; }
+h3 { margin: 0 0 10px; font-family: var(--letra-titulos); font-size: 1.4rem; font-weight: 600; line-height: 1.15; }
 
 /* ---------- Formularios ---------- */
 .formulario { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.campo { display: grid; gap: 6px; font-weight: 500; min-width: 0; }
+.campo { display: grid; gap: 6px; min-width: 0; }
 .campo-ancho, .formulario > .boton, .formulario > .mensaje { grid-column: 1 / -1; }
-.campo span { font-size: 0.95rem; color: var(--texto-suave); }
+.campo > span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
 
 input, textarea, select {
   width: 100%;
   font: inherit;
+  font-weight: 500;
   color: var(--texto);
   background: var(--campo);
   border: 1px solid rgba(255, 255, 255, 0.22);
@@ -102,7 +165,7 @@ input, textarea, select {
   padding: 11px 13px;
 }
 select option { color: #0f2747; }
-input::placeholder, textarea::placeholder { color: rgba(195, 209, 224, 0.6); }
+input::placeholder, textarea::placeholder { color: rgba(201, 214, 228, 0.6); }
 input[type="date"] { color-scheme: dark; }
 textarea { resize: vertical; }
 input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible, .tarjeta:focus-visible {
@@ -113,7 +176,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .opciones-rol { display: flex; gap: 10px; flex-wrap: wrap; }
 .opcion-rol {
   display: flex; align-items: center; gap: 8px;
-  padding: 9px 14px; border-radius: 999px;
+  padding: 9px 14px; border-radius: 999px; font-weight: 600;
   background: var(--campo); border: 1px solid rgba(255, 255, 255, 0.22); cursor: pointer;
 }
 .opcion-rol input { width: auto; margin: 0; }
@@ -122,6 +185,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .boton {
   font: inherit;
   font-weight: 800;
+  letter-spacing: 0.02em;
   color: var(--cielo);
   background: var(--luz-pista);
   border: none;
@@ -134,24 +198,24 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .boton:hover { filter: brightness(1.08); }
 .boton:active { transform: scale(0.98); }
 .boton:disabled { opacity: 0.55; cursor: not-allowed; }
-.boton-secundario { background: transparent; color: var(--texto); border: 1px solid var(--borde-vidrio); font-weight: 600; }
-.boton-peligro { background: transparent; color: var(--error); border: 1px solid var(--error); font-weight: 600; }
-.boton-chico { padding: 8px 16px; font-size: 0.95rem; }
+.boton-secundario { background: rgba(255, 255, 255, 0.06); color: var(--texto); border: 1px solid var(--borde-vidrio); font-weight: 700; }
+.boton-peligro { background: transparent; color: var(--error); border: 1px solid var(--error); font-weight: 700; }
+.boton-chico { padding: 8px 16px; font-size: 0.92rem; }
 .acciones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
 .pestanas { display: flex; gap: 8px; margin-bottom: 18px; }
-.pestana { font: inherit; font-weight: 600; color: var(--texto-suave); background: none; border: 1px solid transparent; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.pestana { font: inherit; font-weight: 700; color: var(--texto-suave); background: none; border: 1px solid transparent; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
 .pestana[aria-selected="true"] { color: var(--texto); border-color: var(--luz-pista); }
 
 /* ---------- Mensajes y estados de la pantalla ---------- */
-.mensaje { margin: 0; min-height: 1.4em; line-height: 1.5; }
+.mensaje { margin: 0; min-height: 1.4em; line-height: 1.5; font-weight: 500; }
 .mensaje.ok { color: var(--exito); }
 .mensaje.error { color: var(--error); }
 .estado-pantalla { text-align: center; padding: 28px 12px; color: var(--texto-suave); line-height: 1.5; }
 .estado-pantalla .boton { justify-self: center; margin-top: 12px; }
 .estado-pantalla.error { color: var(--error); }
-.ayuda { margin: 6px 0 0; font-size: 0.9rem; color: var(--texto-suave); }
-.aviso { padding: 10px 14px; border-radius: 14px; border: 1px solid var(--luz-pista); color: var(--luz-pista); background: rgba(243, 181, 98, 0.1); }
+.ayuda { margin: 6px 0 0; font-size: 0.88rem; line-height: 1.5; color: var(--texto-suave); }
+.aviso { margin: 0; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--luz-pista); color: var(--luz-pista); background: rgba(243, 181, 98, 0.1); font-weight: 600; }
 
 .esqueleto {
   height: 92px;
@@ -180,8 +244,16 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 }
 .tarjeta:hover { border-color: var(--luz-pista); }
 .tarjeta[aria-current="true"] { border-color: var(--luz-pista); box-shadow: 0 0 0 1px var(--luz-pista); }
-.tarjeta-titulo { margin: 0; font-size: 1.5rem; font-weight: 800; overflow-wrap: anywhere; }
-.tarjeta-sub { margin: 0; color: var(--texto-suave); grid-column: 1 / -1; }
+/* El destino, grande y en mayúsculas, como la ciudad en un pase de abordar */
+.tarjeta-titulo {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.tarjeta-sub { margin: 0; color: var(--texto-suave); grid-column: 1 / -1; font-weight: 500; }
 .datos {
   grid-column: 1 / -1;
   margin: 10px 0 0;
@@ -191,19 +263,28 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 8px 14px;
 }
-.datos dt { font-size: 0.82rem; color: var(--texto-suave); }
-.datos dd { margin: 2px 0 0; font-weight: 600; white-space: nowrap; }
+.datos dt, .resumen dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.datos dd { margin: 2px 0 0; font-weight: 700; white-space: nowrap; }
 
 .chip {
   align-self: start;
   justify-self: end;
-  padding: 3px 11px;
+  padding: 4px 11px;
   border-radius: 999px;
   border: 1px solid currentColor;
-  font-weight: 600;
-  font-size: 0.85rem;
+  font-weight: 800;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   white-space: nowrap;
   color: var(--luz-pista);
+  background: rgba(6, 18, 36, 0.35);
 }
 .chip-nueva { color: #9cc8ff; }
 .chip-en-preparacion, .chip-borrador { color: var(--luz-pista); }
@@ -211,7 +292,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 .chip-aceptada { color: var(--exito); }
 .chip-cambios-pedidos { color: var(--error); }
 
-.paginador { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; color: var(--texto-suave); }
+.paginador { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; color: var(--texto-suave); font-weight: 500; }
 
 /* ---------- Filtros del asesor ---------- */
 .filtros { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; }
@@ -220,32 +301,33 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 /* ---------- Detalle, propuestas e itinerario ---------- */
 .detalle { display: grid; gap: 18px; }
 .resumen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 16px; margin: 0; }
-.resumen dt { font-size: 0.82rem; color: var(--texto-suave); }
-.resumen dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.resumen dd { margin: 2px 0 0; font-weight: 700; overflow-wrap: anywhere; }
 .propuesta { padding: 18px; border-radius: 20px; background: var(--tarjeta); border: 1px solid var(--borde-vidrio); display: grid; gap: 12px; }
 .propuesta-cabecera { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: center; }
+.propuesta-cabecera h2, .propuesta-cabecera h3 { margin: 0; }
 .costos { width: 100%; border-collapse: collapse; }
-.costos td { padding: 6px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
-.costos td:last-child { text-align: right; font-weight: 600; }
-.costos tr.total td { border-bottom: none; font-size: 1.15rem; color: var(--luz-pista); }
+.costos td { padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); font-weight: 500; }
+.costos td:last-child { text-align: right; font-weight: 700; }
+.costos tr.total td { border-bottom: none; font-size: 1.2rem; font-weight: 900; color: var(--luz-pista); }
 .itinerario { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.itinerario li { padding: 12px 14px; border-left: 3px solid var(--luz-pista); background: rgba(255, 255, 255, 0.05); border-radius: 0 12px 12px 0; }
-.itinerario strong { display: block; margin-bottom: 4px; }
+.itinerario li { padding: 12px 14px; border-left: 3px solid var(--luz-pista); background: rgba(255, 255, 255, 0.05); border-radius: 0 12px 12px 0; line-height: 1.5; }
+.itinerario strong { display: block; margin-bottom: 4px; font-weight: 800; letter-spacing: 0.02em; }
 .comentario { margin: 0; padding: 10px 14px; border-radius: 14px; background: rgba(255, 180, 168, 0.1); border: 1px solid var(--error); }
 
 .editor-dias { display: grid; gap: 12px; }
 .editor-dia { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 10px; align-items: start; padding: 12px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); }
-.editor-dia .etiqueta-dia { font-weight: 700; padding-top: 10px; }
-.editor-dia .etiqueta-dia small { display: block; font-weight: 500; color: var(--texto-suave); }
-.costos-editor { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 0.8fr); gap: 12px; align-items: end; }
-.total-en-vivo { font-size: 1.3rem; font-weight: 800; color: var(--luz-pista); padding-bottom: 8px; }
+.editor-dia .etiqueta-dia { font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 10px; }
+.editor-dia .etiqueta-dia small { display: block; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--texto-suave); }
+.costos-editor { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: end; }
+.total-en-vivo { font-size: 1.3rem; font-weight: 900; color: var(--luz-pista); padding-bottom: 8px; white-space: nowrap; }
 
 /* ---------- Pantalla de acceso ---------- */
-.acceso { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 28px; align-items: center; }
-.usuarios-prueba { margin: 16px 0 0; font-size: 0.9rem; color: var(--texto-suave); line-height: 1.6; }
+.acceso { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 28px; align-items: center; min-height: 70vh; }
+.usuarios-prueba { margin: 16px 0 0; font-size: 0.85rem; color: var(--texto-suave); line-height: 1.6; }
 
 @media (max-width: 900px) {
   .dos-columnas, .acceso { grid-template-columns: 1fr; }
+  .acceso { min-height: auto; }
   .filtros { grid-template-columns: 1fr 1fr; }
   .resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .costos-editor { grid-template-columns: 1fr 1fr; }
@@ -255,6 +337,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-
 @media (max-width: 520px) {
   .formulario, .filtros, .costos-editor { grid-template-columns: 1fr; }
   .vidrio { padding: 20px; border-radius: 22px; }
+  .marca-logo { height: 40px; }
+  .marca-texto { font-size: 0.9rem; letter-spacing: 0.12em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .boton { transition: none; }

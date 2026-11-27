@@ -294,7 +294,7 @@ export function mostrarAsesor(app, usuario) {
 
   app.replaceChildren(
     el('div', { clase: 'encabezado' },
-      el('h1', { texto: 'Panel del asesor' }),
+      el('h1', {}, 'Panel del ', el('em', { texto: 'asesor' })),
       el('p', { clase: 'bajada', texto: `${usuario.nombre}${usuario.agencia ? ` · ${usuario.agencia}` : ''}. Elegí una solicitud para armar o revisar su propuesta.` })
     ),
     el('section', { clase: 'vidrio' }, el('h2', { texto: 'Buscar solicitudes' }), formularioFiltros),

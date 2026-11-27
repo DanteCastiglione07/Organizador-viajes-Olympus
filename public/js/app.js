@@ -41,4 +41,11 @@ document.getElementById('boton-salir').addEventListener('click', () => {
 });
 window.addEventListener('sesion-vencida', () => irAlAcceso('Tu sesión venció. Volvé a ingresar.'));
 
+// El video de fondo es decorativo: si la persona pidió menos movimiento en su sistema, queda quieto.
+const video = document.querySelector('.fondo-video');
+if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  video.removeAttribute('autoplay');
+  video.pause();
+}
+
 iniciar();

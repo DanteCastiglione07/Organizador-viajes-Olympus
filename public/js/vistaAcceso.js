@@ -70,7 +70,7 @@ export function mostrarAcceso(app, { alIngresar, aviso }) {
   app.replaceChildren(
     el('section', { clase: 'acceso' },
       el('div', { clase: 'encabezado' },
-        el('h1', { texto: '¿A dónde querés viajar?' }),
+        el('h1', {}, '¿A dónde querés ', el('em', { texto: 'viajar?' })),
         el('p', { clase: 'bajada', texto: 'Contanos tu viaje y un asesor de la agencia te arma la propuesta, con ayuda de la IA y revisada por una persona.' })
       ),
       el('div', { clase: 'vidrio' },

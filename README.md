@@ -10,7 +10,7 @@ La especificación completa (reglas, modelo de datos y contrato de la API) está
 
 ## Tecnologías
 
-- **Frontend:** HTML, CSS y JavaScript (módulos), con diseño Liquid Glass.
+- **Frontend:** HTML, CSS y JavaScript (módulos), con diseño Liquid Glass sobre un video de fondo empañado. Los títulos van en EB Garamond (la misma letra del logo de Olympus) y el resto en Montserrat; las dos fuentes están dentro del proyecto, en `public/fonts`, con su licencia libre (OFL).
 - **Backend:** Node.js con Express, separado en rutas, controllers, services y repositories.
 - **Base de datos:** MySQL (la de XAMPP).
 - **Sesión:** tokens JWT y contraseñas encriptadas con bcrypt.
