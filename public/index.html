@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organizador Inteligente de Viajes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="barra">
+    <p class="marca">Organizador Inteligente de Viajes</p>
+    <div id="usuario-actual" class="usuario-actual" hidden>
+      <span id="nombre-usuario"></span>
+      <button id="boton-salir" type="button" class="boton boton-secundario">Salir</button>
+    </div>
+  </header>
+
+  <main id="app" class="pagina" aria-live="polite"></main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
