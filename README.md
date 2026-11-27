@@ -19,11 +19,15 @@ La especificación completa (reglas, modelo de datos y contrato de la API) está
 
 ## Probarlo rápido: demo con doble clic
 
-Si solo querés ver la página, descargá el repositorio (botón verde **Code** > **Download ZIP**), descomprimilo y abrí **`demo/index.html`** con doble clic. No hace falta instalar nada. La carpeta `demo` tiene que quedar adentro del proyecto, porque el video y el logo los toma de `public/media`.
+Si solo querés ver la página, descargá el repositorio (botón verde **Code** > **Download ZIP**), descomprimilo y abrí **`demo/index.html`** con doble clic. No hace falta instalar nada. La carpeta `demo` funciona sola: trae su propia copia del video y el logo, así que se puede copiar a cualquier lado.
 
 Usa los mismos servicios del backend (validaciones, reglas, estados y permisos), pero corriendo dentro del navegador: los datos se guardan en el navegador en vez de en MySQL y la IA está simulada. Arriba de todo hay un botón para reiniciar los datos de ejemplo. Los usuarios de prueba son los mismos de la tabla de abajo.
 
 La demo se arma con `npm run demo`, que junta el JavaScript de `public/js` en un solo archivo y cambia `api.js` por `demo/fuente/api-local.js`. Si cambiás algo en `public/`, volvé a correrlo.
+
+### Publicarla en Netlify
+
+El archivo `netlify.toml` ya tiene la configuración: arma la demo con `npm run demo` y publica la carpeta `demo`. En Netlify alcanza con importar el repositorio de GitHub, y cada `git push` actualiza la página sola. La versión completa no se puede publicar ahí, porque necesita Node y MySQL corriendo todo el tiempo y Netlify solo sirve páginas.
 
 ## Cómo correrlo (versión completa)
 

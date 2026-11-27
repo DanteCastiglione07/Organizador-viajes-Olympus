@@ -35,7 +35,8 @@ src/utils/         AppError, reloj (hora de Argentina), validaciones, paginació
 public/            frontend (HTML, CSS y JavaScript)
 database/          schema.sql e init.js
 tests/             unitarios, integración, db y dobles de prueba
-demo/             versión sin servidor: demo/fuente/ es el código; index.html, app.js y styles.css se generan
+demo/             versión sin servidor: demo/fuente/ es el código; index.html, app.js, styles.css y media/ se generan
+netlify.toml      publica la demo en Netlify (arma con npm run demo y publica demo/)
 ```
 
 ## Estilo de código

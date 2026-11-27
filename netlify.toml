@@ -1,0 +1,5 @@
+# Configuración para publicar en Netlify. Se publica la demo (carpeta demo/), que funciona sin servidor.
+# La versión completa necesita Node y MySQL corriendo todo el tiempo, y Netlify solo sirve páginas.
+[build]
+  command = "npm run demo"
+  publish = "demo"

@@ -6,7 +6,9 @@
 // 1. Junta todo el JavaScript de public/js en un solo archivo común (demo/app.js), cambiando api.js
 //    por api-local.js, que le habla al "servidor" que corre en el navegador.
 // 2. Mete las fuentes adentro del CSS (demo/styles.css).
-// 3. Copia el index.html apuntando a esos archivos y a los videos e imágenes de public/media.
+// 3. Copia el video, el póster y el logo de public/media a demo/media, así la carpeta demo funciona sola
+//    (se puede abrir con doble clic, copiar a cualquier lado o publicar en Netlify).
+// 4. Copia el index.html apuntando a esos archivos.
 const fs = require('fs');
 const path = require('path');
 const esbuild = require('esbuild');
@@ -21,12 +23,16 @@ const FUENTE = path.join(DEMO, 'fuente');
 const AVISO_GENERADO = 'Archivo generado por demo/armar-demo.js (npm run demo). No lo edites a mano: cambiá public/ y volvé a armarlo.';
 
 // Los mismos datos de ejemplo que npm run db:init, con las contraseñas ya encriptadas.
+// Acá la sal de bcrypt es fija para que demo/app.js no cambie cada vez que se arma la demo.
+// Es solo para estos usuarios de ejemplo: el servidor y los registros nuevos usan una sal al azar.
+const SAL_FIJA = `$2a$${String(BCRYPT_RONDAS).padStart(2, '0')}$OrganizadorViajesDemo0`;
+
 function armarDatosDeEjemplo() {
   return {
     usuarios: USUARIOS_DE_EJEMPLO.map(({ nombre, email, contrasena, telefono, rol, agencia }) => ({
       nombre,
       email,
-      contrasenaHash: bcrypt.hashSync(contrasena, BCRYPT_RONDAS),
+      contrasenaHash: bcrypt.hashSync(contrasena, SAL_FIJA),
       telefono,
       rol,
       agencia
@@ -104,11 +110,19 @@ function armarCSS() {
   fs.writeFileSync(path.join(DEMO, 'styles.css'), `/* ${AVISO_GENERADO} */\n${css}`);
 }
 
+function copiarMedia() {
+  const origen = path.join(PUBLICO, 'media');
+  const destino = path.join(DEMO, 'media');
+  fs.mkdirSync(destino, { recursive: true });
+  for (const archivo of fs.readdirSync(origen)) {
+    fs.copyFileSync(path.join(origen, archivo), path.join(destino, archivo));
+  }
+}
+
 function armarHTML() {
   let html = fs.readFileSync(path.join(PUBLICO, 'index.html'), 'utf8');
   const cambios = [
     [/\s*<link rel="preload"[^>]*>/g, ''],
-    [/(src|poster)="media\//g, '$1="../public/media/'],
     ['<script type="module" src="js/app.js"></script>', '<script src="app.js"></script>'],
     ['<title>Organizador Inteligente de Viajes</title>', '<title>Organizador Inteligente de Viajes · Demo</title>'],
     [
@@ -134,6 +148,7 @@ function armarHTML() {
 armarJavaScript()
   .then(() => {
     armarCSS();
+    copiarMedia();
     armarHTML();
     console.log('Demo armada: abrí demo/index.html con doble clic.');
   })
