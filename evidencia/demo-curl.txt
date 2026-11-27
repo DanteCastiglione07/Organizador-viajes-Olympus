@@ -1,0 +1,61 @@
+
+### 1. Sin sesión: 401
+$ curl -s http://localhost:3000/api/solicitudes -w '  [HTTP %{http_code}]'
+{"error":{"codigo":"NO_AUTENTICADO","mensaje":"Tenés que iniciar sesión."}}  [HTTP 401]
+
+### 2. Login con contraseña equivocada: 401
+$ curl -s -X POST http://localhost:3000/api/auth/login -H 'Content-Type: application/json' -d '{"email":"cliente@mail.com","contrasena":"otra"}' -w '  [HTTP %{http_code}]'
+{"error":{"codigo":"CREDENCIALES_INVALIDAS","mensaje":"El email o la contraseña no son correctos."}}  [HTTP 401]
+
+### 3. El cliente pide un viaje: 201
+$ curl -s -X POST http://localhost:3000/api/solicitudes -H "Authorization: Bearer $CLIENTE" -H 'Content-Type: application/json' -d '{"destino":"Ushuaia","fecha_salida":"2027-08-01","fecha_regreso":"2027-08-03","pasajeros":2,"presupuesto":1800000,"preferencias":"glaciares"}' -w '  [HTTP %{http_code}]'
+{"solicitud":{"id":4,"id_cliente":1,"cliente_nombre":"Pablo Gimenez","cliente_email":"cliente@mail.com","destino":"Ushuaia","fecha_salida":"2027-08-01","fecha_regreso":"2027-08-03","pasajeros":2,"presupuesto":1800000,"preferencias":"glaciares","estado":"nueva","fecha_creacion":"2026-11-26 23:27:58"},"mensaje":"Solicitud enviada. Un asesor la va a revisar y te va a mandar la propuesta."}  [HTTP 201]
+
+### 4. Fecha que no existe (30 de febrero): 400
+$ curl -s -X POST http://localhost:3000/api/solicitudes -H "Authorization: Bearer $CLIENTE" -H 'Content-Type: application/json' -d '{"destino":"Salta","fecha_salida":"2027-02-30","fecha_regreso":"2027-03-05","pasajeros":2,"presupuesto":900000}' -w '  [HTTP %{http_code}]'
+{"error":{"codigo":"DATOS_INVALIDOS","mensaje":"La fecha de salida no es válida."}}  [HTTP 400]
+
+### 5. Dato armado que antes apagaba el servidor: 400, y el servidor sigue vivo
+$ curl -s -X POST http://localhost:3000/api/solicitudes -H "Authorization: Bearer $CLIENTE" -H 'Content-Type: application/json' -d '{"destino":"Roma","fecha_salida":{"toString":1}}' -w '  [HTTP %{http_code}]'
+{"error":{"codigo":"DATOS_INVALIDOS","mensaje":"La fecha de salida no es válida."}}  [HTTP 400]
+$ curl -s http://localhost:3000/api/salud -w '  [HTTP %{http_code}]'
+{"estado":"ok"}  [HTTP 200]
+
+### 6. El cliente intenta armar una propuesta: 403
+$ curl -s -X POST http://localhost:3000/api/solicitudes/4/propuestas -H "Authorization: Bearer $CLIENTE" -H 'Content-Type: application/json' -d '{}' -w '  [HTTP %{http_code}]'
+{"error":{"codigo":"SIN_PERMISO","mensaje":"Esta acción es solo para el rol asesor."}}  [HTTP 403]
+
+### 7. El cliente intenta ver la solicitud de otra clienta (id 3, de Ana): 403
+$ curl -s http://localhost:3000/api/solicitudes/3 -H "Authorization: Bearer $CLIENTE" -w '  [HTTP %{http_code}]'
+{"error":{"codigo":"SIN_PERMISO","mensaje":"Esa solicitud es de otro cliente."}}  [HTTP 403]
+
+### 8. El asesor busca en el panel con filtros y paginación: 200
+$ curl -s 'http://localhost:3000/api/solicitudes?destino=ush&limite=500' -H "Authorization: Bearer $ASESOR" | node -pe 'const r=JSON.parse(require("fs").readFileSync(0)); JSON.stringify({total:r.total, limite:r.limite, destinos:r.datos.map(s=>s.destino)})'
+{"total":1,"limite":100,"destinos":["Ushuaia"]}
+
+
+### 9. Borrador con IA sin clave configurada: 503 y se arma a mano
+$ curl -s -X POST http://localhost:3000/api/solicitudes/4/borrador-ia -H "Authorization: Bearer $ASESOR" -w '  [HTTP %{http_code}]'
+{"error":{"codigo":"IA_NO_DISPONIBLE","mensaje":"La IA no está configurada. Podés armar el itinerario a mano."}}  [HTTP 503]
+
+### 10. El asesor guarda el borrador (manda total 1, el servidor lo calcula igual): 201
+$ curl -s -X POST http://localhost:3000/api/solicitudes/4/propuestas -H "Authorization: Bearer $ASESOR" -H 'Content-Type: application/json' -d '{"costo_vuelo":900000,"costo_alojamiento":700000,"costo_actividades":"350000.50","total":1,"dias":[{"numero_dia":1,"actividades":"Llegada y paseo por el centro"},{"numero_dia":2,"actividades":"Navegación por el canal Beagle"}]}' | node -pe 'const p=JSON.parse(require("fs").readFileSync(0)).propuesta; JSON.stringify({id:p.id, version:p.version, estado:p.estado, total:p.total, supera_presupuesto:p.supera_presupuesto, dias:p.dias.map(d=>d.fecha)})'
+{"id":1,"version":1,"estado":"borrador","total":1950000.5,"supera_presupuesto":true,"dias":["2027-08-01","2027-08-02"]}
+
+
+### 11. Mientras es borrador, el cliente no la ve
+$ curl -s http://localhost:3000/api/solicitudes/4 -H "Authorization: Bearer $CLIENTE" | node -pe 'const s=JSON.parse(require("fs").readFileSync(0)); JSON.stringify({estado:s.estado, propuestas_visibles:s.propuestas.length})'
+{"estado":"en preparación","propuestas_visibles":0}
+
+
+### 12. El asesor la envía y el cliente la acepta
+$ curl -s -X POST http://localhost:3000/api/propuestas/1/enviar -H "Authorization: Bearer $ASESOR" | node -pe 'const p=JSON.parse(require("fs").readFileSync(0)).propuesta; JSON.stringify({estado:p.estado, fecha_envio:p.fecha_envio})'
+{"estado":"enviada","fecha_envio":"2026-11-26 23:27:58"}
+
+$ curl -s -X POST http://localhost:3000/api/propuestas/1/aceptar -H "Authorization: Bearer $CLIENTE" | node -pe 'JSON.parse(require("fs").readFileSync(0)).propuesta.estado'
+aceptada
+
+
+### 13. Una propuesta ya aceptada no se puede volver a editar: 409
+$ curl -s -X PUT http://localhost:3000/api/propuestas/1 -H "Authorization: Bearer $ASESOR" -H 'Content-Type: application/json' -d '{}' -w '  [HTTP %{http_code}]'
+{"error":{"codigo":"ESTADO_INVALIDO","mensaje":"Solo se puede editar una propuesta que todavía no se envió."}}  [HTTP 409]

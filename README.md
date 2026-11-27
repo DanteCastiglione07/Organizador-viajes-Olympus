@@ -1,2 +1,86 @@
-# Organizador-viajes-Olympus
-Una web organizador de viajes
+# Organizador Inteligente de Viajes
+
+Trabajo final de Generación T · Dante Castiglione · 5to 2da · ET 20 DE 20.
+
+Es una app web donde el **cliente** pide su viaje (destino, fechas, pasajeros, presupuesto y preferencias) y el **asesor** de la agencia le arma la propuesta con el itinerario día por día y los costos. La IA le puede sugerir las actividades de cada día, pero nada le llega al cliente hasta que el asesor lo revisa y lo envía. El cliente acepta la propuesta o pide cambios, y el asesor arma una versión nueva.
+
+La especificación completa (reglas, modelo de datos y contrato de la API) está en [`docs/spec.md`](docs/spec.md).
+
+![Pantalla de acceso](docs/capturas/acceso.jpg)
+
+## Tecnologías
+
+- **Frontend:** HTML, CSS y JavaScript (módulos), con diseño Liquid Glass.
+- **Backend:** Node.js con Express, separado en rutas, controllers, services y repositories.
+- **Base de datos:** MySQL (la de XAMPP).
+- **Sesión:** tokens JWT y contraseñas encriptadas con bcrypt.
+- **IA:** API de Claude para el borrador del itinerario (opcional).
+- **Tests:** el test runner que trae Node (`node --test`).
+
+## Cómo correrlo
+
+1. Tener Node.js 18 o más nuevo y XAMPP con MySQL encendido.
+2. Copiar `.env.example` como `.env` y completar `JWT_SECRET` con un texto largo. Con XAMPP, el usuario es `root` y la contraseña va vacía.
+3. `npm install`
+4. `npm run db:init` para crear la base con datos de ejemplo.
+5. `npm start` y abrir http://localhost:3000
+
+Usuarios de prueba:
+
+| Rol | Email | Contraseña |
+| --- | --- | --- |
+| Cliente | cliente@mail.com | cliente123 |
+| Cliente | ana@mail.com | cliente123 |
+| Asesor | asesora@agencia.com | asesor123 |
+
+### IA (opcional)
+
+Para que funcione el botón "Generar borrador con IA", poné tu clave en `ANTHROPIC_API_KEY` dentro del `.env`. Sin clave, la app funciona igual: el botón avisa que la IA no está disponible y el asesor arma el itinerario a mano.
+
+## Tests
+
+```
+npm test          # 53 tests unitarios y de integración HTTP, no necesitan la base
+npm run test:db   # 9 tests contra MySQL; usan una base aparte (organizador_viajes_test)
+```
+
+La salida de las dos corridas está en [`evidencia/`](evidencia/).
+
+## Pantallas
+
+| Cliente | Asesor |
+| --- | --- |
+| ![Pantalla del cliente](docs/capturas/cliente.jpg) | ![Panel del asesor](docs/capturas/asesor.jpg) |
+
+En el celular:
+
+![Pantalla del cliente en el celular](docs/capturas/celular.jpg)
+
+En las capturas, el borrador de la IA es simulado porque las tomé sin clave de API.
+
+## Estructura
+
+```
+src/
+  config/        reglas.js (reglas y límites), entorno.js (.env), db.js
+  routes/        rutas de la API y quién puede usar cada una
+  controllers/   reciben el pedido HTTP y arman la respuesta
+  services/      reglas de negocio: solicitudes, propuestas, sesión e IA
+  repositories/  consultas SQL con parámetros
+  middlewares/   autenticación (401 / 403) y manejo de errores
+  utils/         AppError, reloj de Argentina, validaciones, paginación
+public/          frontend
+database/        schema.sql e init.js
+tests/           unitarios, integración, db y dobles de prueba
+docs/            spec.md y capturas
+.cursor/agents/  subagentes: revisor, explicador y documentador
+AGENTS.md        reglas para trabajar con agentes de IA en este proyecto
+```
+
+## Seguridad
+
+- El `.env` no se sube (está en `.gitignore`). Las claves nunca están en el código.
+- Todas las consultas SQL usan parámetros, así lo que escribe el usuario no se puede ejecutar como SQL.
+- Las rutas protegidas responden 401 sin sesión y 403 si el rol no corresponde.
+- Un cliente no puede ver ni responder nada de otro cliente.
+- La API solo acepta pedidos del navegador desde la dirección de `FRONTEND_URL` (CORS).

@@ -1,0 +1,95 @@
+
+> organizador-viajes@1.0.0 test
+> node --test --test-reporter=spec
+
+▶ API: sesión y permisos
+  ✔ registro: la respuesta nunca trae la contraseña; email repetido da 409; datos mal dan 400 (8.971812ms)
+  ✔ login: bien da 200; mal da 401 con el mismo mensaje exista o no el email (184.379185ms)
+  ✔ sin token o con un token falso: 401 (7.954215ms)
+  ✔ rol equivocado: 403 (el cliente no arma propuestas, el asesor no carga solicitudes) (17.030266ms)
+  ✔ un cliente no ve las solicitudes de otro, ni cambiando el número en la URL (8.375362ms)
+✔ API: sesión y permisos (562.54344ms)
+▶ API: errores y robustez
+  ✔ un dato armado a propósito da 400 y el servidor sigue andando (antes se apagaba) (4.300726ms)
+  ✔ JSON mal escrito, id que no es número y ruta que no existe: siempre JSON (13.570131ms)
+  ✔ paginación del panel: máximo 100 por página; página 0 o estado inventado dan 400 (5.564282ms)
+  ✔ CORS: la API solo habilita al frontend configurado en FRONTEND_URL (4.929517ms)
+✔ API: errores y robustez (211.485775ms)
+▶ API: recorrido completo de un viaje
+  ✔ cliente pide → asesor arma con IA → envía → cliente pide cambios → versión 2 → acepta (28.427716ms)
+  ✔ sin IA configurada, el botón responde 503 con un mensaje para armarlo a mano (185.060282ms)
+✔ API: recorrido completo de un viaje (396.933524ms)
+▶ caso correcto
+  ✔ entiende el JSON aunque venga con texto alrededor (1.683413ms)
+  ✔ el prompt pide JSON, prohíbe precios y pasa el comentario del cliente (0.192713ms)
+✔ caso correcto (2.679035ms)
+▶ respuestas que no sirven
+  ✔ las frases con precios se descartan (0.192781ms)
+  ✔ días fuera del viaje se ignoran y los que faltan quedan vacíos para el asesor (0.127422ms)
+  ✔ JSON roto: plan B con error 503 (0.589179ms)
+✔ respuestas que no sirven (1.222333ms)
+▶ cuando la IA no está o falla
+  ✔ sin clave de API avisa que se arma a mano (0.291898ms)
+  ✔ si la API se cae o tarda demasiado, también hay plan B (0.271124ms)
+✔ cuando la IA no está o falla (0.776415ms)
+▶ caso correcto
+  ✔ el total lo calcula el servidor, aunque el navegador mande otro (2.390258ms)
+  ✔ avisa si la propuesta se pasa del presupuesto del cliente (0.492636ms)
+  ✔ la fecha de cada día la pone el servidor a partir de la salida (0.363167ms)
+✔ caso correcto (4.045722ms)
+▶ datos inválidos
+  ✔ costos negativos, con más de 2 decimales o en letras (1.193493ms)
+  ✔ un día que no está dentro del viaje, repetido o sin actividades (0.738535ms)
+✔ datos inválidos (2.08651ms)
+▶ casos límite
+  ✔ costos en 0 sí se aceptan; el último día del viaje (5) también (0.385581ms)
+✔ casos límite (0.586198ms)
+▶ recorrido de estados
+  ✔ no puede haber dos borradores para la misma solicitud (0.520571ms)
+  ✔ al enviar se guarda la hora de Argentina y ya no se puede editar (5.191181ms)
+  ✔ pedir cambios, armar la versión 2 y aceptarla (1.438774ms)
+  ✔ pedir cambios sin comentario no se puede (0.751814ms)
+  ✔ otro cliente no puede responder, y un borrador no se puede responder (0.779103ms)
+  ✔ si se elimina la única propuesta, la solicitud vuelve a "nueva" (0.506464ms)
+✔ recorrido de estados (9.501684ms)
+▶ borrador con IA
+  ✔ devuelve un día por cada día del viaje, con su fecha, y no guarda nada (1.069272ms)
+✔ borrador con IA (1.142185ms)
+▶ validarSolicitud: casos correctos
+  ✔ una solicitud completa no tiene errores (0.935982ms)
+  ✔ acepta pasajeros y presupuesto como texto, como llegan del formulario (0.23172ms)
+  ✔ las preferencias son opcionales (0.163395ms)
+✔ validarSolicitud: casos correctos (2.091755ms)
+▶ validarSolicitud: datos inválidos
+  ✔ sin destino o con solo espacios (0.205177ms)
+  ✔ fechas que no existen o con otro formato (antes pasaban) (0.143633ms)
+  ✔ un objeto en lugar de texto se rechaza sin romper nada (antes tiraba el servidor) (0.198963ms)
+  ✔ pasajeros con coma, en letras o como verdadero/falso (0.190787ms)
+  ✔ presupuestos que la base no puede guardar bien (antes pasaban) (0.263806ms)
+  ✔ destino o preferencias más largos de lo que entra en la base (0.225157ms)
+✔ validarSolicitud: datos inválidos (1.618381ms)
+▶ validarSolicitud: casos límite
+  ✔ regreso el mismo día no; un día después sí (0.182174ms)
+  ✔ salida hoy sí; ayer no (0.081176ms)
+  ✔ pasajeros: 0 no, 1 sí, 50 sí, 51 no (0.151495ms)
+  ✔ presupuesto: 0,99 no, 1 sí, el máximo sí, un centavo más no (0.948822ms)
+  ✔ destino de 100 caracteres justos sí (0.106309ms)
+  ✔ viaje de 60 días sí, de 61 no (0.075652ms)
+✔ validarSolicitud: casos límite (1.701298ms)
+▶ servicio de solicitudes con reloj fijo
+  ✔ zona horaria: a las 22:00 de Argentina todavía es "hoy", aunque en UTC ya sea mañana (5.158342ms)
+  ✔ a la 01:00 de Argentina ya es el día siguiente: la salida de ayer se rechaza (0.931617ms)
+  ✔ el cliente solo lista sus solicitudes, con paginación por defecto (0.857113ms)
+  ✔ paginación: pedir 500 da el máximo, y la página 0 no existe (0.201054ms)
+  ✔ filtros del asesor: una búsqueda con solo espacios cuenta como vacía (0.416778ms)
+  ✔ un rol que no es cliente ni asesor no ve nada (403), y el historial es solo para asesores (0.574224ms)
+  ✔ un cliente no puede ver la solicitud de otro (0.325713ms)
+✔ servicio de solicitudes con reloj fijo (8.703616ms)
+ℹ tests 53
+ℹ suites 15
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1629.931024

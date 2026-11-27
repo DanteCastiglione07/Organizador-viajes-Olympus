@@ -1,0 +1,29 @@
+
+> organizador-viajes@1.0.0 test:db
+> node --test --test-reporter=spec tests/db/repositorios.prueba-db.js
+
+▶ usuarios en MySQL
+  ✔ la contraseña queda encriptada y el email no se puede repetir (7.123117ms)
+✔ usuarios en MySQL (315.53435ms)
+▶ solicitudes en MySQL
+  ✔ los montos vuelven como número y los filtros no distinguen mayúsculas (3.668088ms)
+  ✔ paginación: de a 1 por página, la página 2 trae otra solicitud y el total no cambia (3.150084ms)
+  ✔ inyección SQL: lo que escribe el usuario se busca como texto, no se ejecuta (1.644379ms)
+✔ solicitudes en MySQL (8.88993ms)
+▶ propuestas en MySQL (transacciones)
+  ✔ crear un borrador guarda la propuesta, sus días y el estado de la solicitud juntos (7.421107ms)
+  ✔ si dos asesores guardan la misma versión, el segundo recibe 409 y no queda nada a medias (3.956518ms)
+  ✔ cambiar de estado con el estado anterior equivocado da 409 y deshace todo (3.245439ms)
+  ✔ editar reemplaza los días y eliminar el borrador borra también sus días (6.911157ms)
+✔ propuestas en MySQL (transacciones) (22.171683ms)
+▶ API completa con MySQL
+  ✔ login con los usuarios de ejemplo, solicitud, propuesta enviada y aceptada (311.696249ms)
+✔ API completa con MySQL (311.945637ms)
+ℹ tests 9
+ℹ suites 4
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 858.411333
